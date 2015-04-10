@@ -46,7 +46,7 @@ Here is an example including all jmeter plugin dependencies:
     }
     jmeterEditor.configure {
         maxHeapSize = "1200M"
-        jmeterPluginJars = ["groovy","guava","opencsv","jmeter-plugins.*","commons-lang3"]
+        jmeterPluginJars = ["groovy","jmeter-plugins-standard","jmeter-plugins-common","jmeter-plugins-extras","jmeter-plugins-extras-libs", "jmeter-plugins-webdriver"]
     }
 
 ##Creating a test
