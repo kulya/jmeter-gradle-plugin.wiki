@@ -4,6 +4,7 @@ If you use gradle as your build tool, this plugin adds tasks to your build to cr
 The newest release version is 1.3.4, you should always use the newest version possible. There are some known problems with older versions, see the [known issues](https://github.com/kulya/jmeter-gradle-plugin/wiki/Usage-Guide#known-issues) section for details. You should also try and use the newest version of jmeter possible, they include bug fixes and performance improvements.
 
 #Basic Configuration
+## Adding the plugin to your project
 To include this plugin in your build, 
 * Add the plugin to your build.gradle
 * Add mavenCentral to your repositories
@@ -23,7 +24,11 @@ Here is a simple example:
 
 Note: versions earlier than 1.3.2 aren't available on maven central, and they use a different groupID. See also. 
 
+##Creating a test
 The plugin expects jmeter test files to be in projectRoot/src/test/jmeter You can override this default. See Advanced Configuration
+
+##Running your test
+
 
 #Advanced Configuration
 ##modifying properties
