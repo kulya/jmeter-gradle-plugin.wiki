@@ -1,9 +1,26 @@
 #What is this plugin for?
-If you use gradle as your build tool, this plugin adds tasks to your build to create, edit and run jmeter tests. It allows you to include performance tests in your continuous integration workflow.
+If you use gradle as your build tool, this plugin adds tasks to your build to create, edit, run jmeter tests and generate HTML reports from run results. You can include performance tests in your continuous integration workflow.
 
-The newest release version is 1.3.4, you should use the newest version possible. There are some known problems with older versions, see the [known issues](https://github.com/kulya/jmeter-gradle-plugin/wiki/Usage-Guide#known-issues) section for details. You should also try and use the newest version of jmeter possible, they include bug fixes and performance improvements.
+The newest release version is 1.3.4, you should always use the newest version possible. There are some known problems with older versions, see the [known issues](https://github.com/kulya/jmeter-gradle-plugin/wiki/Usage-Guide#known-issues) section for details. You should also try and use the newest version of jmeter possible, they include bug fixes and performance improvements.
 
 #Basic Configuration
+* Add the jmeter plugin to your build.gradle
+* Add mavenCentral to your repositories
+* and finally add jmeter-gradle-plugin to your classpath
+
+Here is a simple example:
+
+    apply plugin: 'jmeter'
+    buildscript {
+        repositories {
+            mavenCentral()
+        }
+        dependencies {
+            classpath "com.github.kulya:jmeter-gradle-plugin:1.3.4-2.13"
+        }
+    }
+
+Note: versions earlier than 1.3.2 aren't available on maven central, and they use a different groupID. See also. 
 
 #Advanced Configuration
 ##modifying properties
@@ -11,6 +28,8 @@ The newest release version is 1.3.4, you should use the newest version possible.
 ##additional java libraries
 ##changing jvm parameters
 ##proxy configuration
+
+#Using version 1.3.1 or older
 
 #Known Issues
 version 1.3.3 transitive dependency issues in 2.12 and 2.13
