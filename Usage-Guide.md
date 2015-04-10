@@ -10,7 +10,7 @@ To include this plugin in your build,
 * Add mavenCentral to your repositories
 * and finally add jmeter-gradle-plugin to your classpath
 
-Here is a simple example:
+Here is a minimal example:
 
     apply plugin: 'jmeter'
     buildscript {
@@ -23,6 +23,31 @@ Here is a simple example:
     }
 
 Note: versions earlier than 1.3.2 aren't available on maven central, and they use a different groupID. See also. 
+
+Here is an example including all jmeter plugin dependencies:
+
+    apply plugin: 'jmeter'
+    buildscript {
+        ext {
+            pluginsVersion = "1.2.1"
+        }
+        repositories {
+            mavenCentral()
+        }
+        dependencies {
+            classpath "com.github.kulya:jmeter-gradle-plugin:1.3.4-2.13"
+            classpath "org.codehaus.groovy:groovy-all:2.4.3"
+            classpath group: 'kg.apc', name: 'jmeter-plugins-standard', version: pluginsVersion
+            classpath group: 'kg.apc', name: 'jmeter-plugins-common', version: pluginsVersion
+            classpath group: 'kg.apc', name: 'jmeter-plugins-extras', version: pluginsVersion
+            classpath group: 'kg.apc', name: 'jmeter-plugins-extras-libs', version: pluginsVersion
+            classpath group: 'kg.apc', name: 'jmeter-plugins-webdriver', version: pluginsVersion
+        }
+    }
+    jmeterEditor.configure {
+        maxHeapSize = "1200M"
+        jmeterPluginJars = ["groovy","guava","opencsv","jmeter-plugins.*","commons-lang3"]
+    }
 
 ##Creating a test
 You can create a jmx file using jmeter elsewhere and simply drop the jmx file into `$project.dir/src/test/jmeter`
