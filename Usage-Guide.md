@@ -50,7 +50,7 @@ Here is an example including all jmeter plugin dependencies:
     }
 
 ##Creating a test
-You can create a jmx file using jmeter elsewhere and simply drop the jmx file into `$project.dir/src/test/jmeter`
+You can create a jmx file using jmeter elsewhere and simply drop the jmx file into `$project.dir/src/test/jmeter`.
 The plugin expects jmeter test files to be in this location by default. You can override the location by setting either the `srcDir` or the `jmeterTestFiles`  properties. See [Advanced Configuration](https://github.com/kulya/jmeter-gradle-plugin/wiki/Usage-Guide#advanced-configuration) for more details.
 
 ##Running your test
