@@ -25,7 +25,8 @@ Here is a simple example:
 Note: versions earlier than 1.3.2 aren't available on maven central, and they use a different groupID. See also. 
 
 ##Creating a test
-The plugin expects jmeter test files to be in projectRoot/src/test/jmeter You can override this default. See Advanced Configuration
+You can create a jmx file using jmeter elsewhere and simply drop the jmx file into `$project.dir/src/test/jmeter`
+The plugin expects jmeter test files to be in this location by default. You can override the location by setting either the `srcDir` or the `jmeterTestFiles`  properties. See Advanced Configuration for more details.
 
 ##Running your test
 
