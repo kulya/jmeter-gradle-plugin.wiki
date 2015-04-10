@@ -33,14 +33,15 @@ The plugin expects jmeter test files to be in this location by default. You can 
 Alternatively, run 'gradle jmeterEditor' this will launch the jmeter GUI. Configure the test using the GUI and save the jmx file in the desired location. The GUI can also be used to edit existing test files
 
 ##Running your test
-The task to execute jmeter tests is `gradle jmeterRun`. `jmeter.log` is created in ` `$project.dir/build/jmeter`. You should look in log for errors if the jmeter test fails. After a successful run, the results are stored in `$project.dir/build/jmeter-test` as a timestamped file. If reports are enabled, a HTML report for each run is created in the same folder as well.
+The task to execute jmeter tests is `gradle jmeterRun`. `jmeter.log` is created in `$project.dir/build/jmeter`. You should look in this log for errors if the jmeter test fails. After a successful run, the results are stored in `$project.dir/build/jmeter-test` as a timestamped file. If reports are enabled, a HTML report for each run is created in the same folder as well.
 
 ##Clean Reports
 `gradle jmeterCleanReport` cleans up the jmeter-test folder.
 
 ##List Testplans
-`gradle jmeterListTestPlan`
-defect #37
+`gradle jmeterListTestPlan` lists all the test plans in the default test plan location. 
+
+Note: This task does not currently list test plans set using the `jmeterTestFiles` property. See [issue #37](https://github.com/kulya/jmeter-gradle-plugin/issues/37)
 
 #Advanced Configuration
 ##jmeter Plugins
@@ -101,6 +102,19 @@ Standard Jmeter properties can be passed to this plugin with these Gradle proper
 * jmeterUserPropertiesFiles - List of user properties files
 
 #Using version 1.3.1 or older
+The maven repo to use and the groupID are different for older versions. These versions also may not work with Gradle 2.0 and above.
+
+	apply plugin: 'jmeter'
+	buildscript {
+		repositories {
+			maven {
+				url "http://repo.kulya.info/content/groups/public/"
+			}
+		}
+		dependencies {
+			classpath "org.veil.gradle.plugins:jmeter-gradle-plugin:1.2-2.6"
+		}
+	}
 
 #Known Issues
 version 1.3.3 transitive dependency issues in 2.12 and 2.13  
