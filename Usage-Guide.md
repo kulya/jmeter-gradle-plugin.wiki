@@ -85,24 +85,26 @@ To use extra jmeter-plugins, they need to be included in the dependencies sectio
 Standard Jmeter properties can be passed to this plugin with these Gradle properties:
 
 
-| Property                   | Description                                                                                                                                                    |
-|----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| srcDir,                    | Directory with JMeter test files if you want include them all without strict order [ "$project.dir/src/test/jmeter" by default ]                               |
-| includes,                  | JMeter files that you want to include at build                                                                                                                 |
-| excludes,                  | JMeter files that you want to exclude from build                                                                                                               |
-| jmeterTestFiles,           | List of JMeter test files (overrides srcDir)                                                                                                                   |
-| reportDir,                 | Directory where you want to store your reports [ "$project.buildDir/jmeter-report" by default ]                                                                |
-| enableReports,             | Enable/Disable report generation [ true by default ]                                                                                                           |
-| jmeterIgnoreFailure,       | Ignore JMeter failures [ false by default ]                                                                                                                    |
-| jmeterIgnoreError,         | Ignore JMeter errors [ false by default ]                                                                                                                      |
-| reportPostfix,             | Postfix that you want to use at report file [ "-report.html" by default ]                                                                                      |
-| reportXslt,                | Report XSLT location, if you want to use custom transformation                                                                                                 |
-| jmeterPropertyFile,        | alternate properties file to be used with the -p jmeter option [ srcDir/jmeter.properties'                                                                     |
-| jmeterUserProperties,      | List of JMeter user properties                                                                                                                                 |
-| maxHeapSize,               | Max heap size for jmeter process by default set to 512M. Support any walue that -Xmx property support.                                                         |
-| jmeterPluginJars,          | specify plugin Jar files by module name; for example: ["groovy-all","jmeter-plugins.*"]. also requires adding matching dependency in the project dependencies. |
-| jmeterEditFile,            | JMeter file that you want to edit. This is used for jmeterEditor Task                                                                                          |
-| jmeterUserPropertiesFiles, | List of user properties files                                                                                                                                  |
+
+| Property                  | Description                                                                                                                                                    |
+|---------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| srcDir                    | Directory with JMeter test files if you want include them all without strict order [ `$project.dir/src/test/jmeter` by default ]                               |
+| includes                  | JMeter files that you want to include at build                                                                                                                 |
+| excludes                  | JMeter files that you want to exclude from build                                                                                                               |
+| jmeterTestFiles           | List of JMeter test files (overrides srcDir)                                                                                                                   |
+| reportDir                 | Directory where you want to store your reports [ `$project.buildDir/jmeter-report` by default ]                                                                |
+| enableReports             | Enable/Disable report generation [ true by default ]                                                                                                           |
+| jmeterIgnoreFailure       | Ignore JMeter failures [ false by default ]                                                                                                                    |
+| jmeterIgnoreError         | Ignore JMeter errors [ false by default ]                                                                                                                      |
+| reportPostfix             | Postfix that you want to use at report file [ `-report.html` by default ]                                                                                      |
+| reportXslt                | Report XSLT location, if you want to use custom transformation                                                                                                 |
+| jmeterPropertyFile        | alternate properties file to be used with the -p jmeter option [ `srcDir/jmeter.properties` by default]                                                        |
+| jmeterUserProperties      | List of JMeter user properties                                                                                                                                 |
+| maxHeapSize               | Max heap size for jmeter process by default set to 512M. Support any walue that -Xmx property support                                                          |
+| jmeterPluginJars          | specify plugin Jar files by module name; for example: ["groovy-all","jmeter-plugins.*"]. also requires adding matching dependency in the project dependencies. |
+| jmeterEditFile            | JMeter file that you want to edit. This is used for jmeterEditor Task                                                                                          |
+| jmeterUserPropertiesFiles | List of user properties files                                                                                                                                  |
+
 #Using version 1.3.1 or older
 The maven repo to use and the groupID are different for older versions. These versions also may not work with Gradle 2.0 and above.
 
