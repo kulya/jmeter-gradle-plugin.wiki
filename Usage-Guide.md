@@ -33,10 +33,10 @@ The plugin expects jmeter test files to be in this location by default. You can 
 Alternatively, run 'gradle jmeterEditor' this will launch the jmeter GUI. Configure the test using the GUI and save the jmx file in the desired location. The GUI can also be used to edit existing test files
 
 ##Running your test
-The task to execute a jmeter test is `gradle jmeterRun'
+The task to execute jmeter tests is `gradle jmeterRun`. `jmeter.log` is created in ` `$project.dir/build/jmeter`. You should look in log for errors if the jmeter test fails. After a successful run, the results are stored in `$project.dir/build/jmeter-test` as a timestamped file. If reports are enabled, a HTML report for each run is created in the same folder as well.
 
 ##Clean Reports
-`gradle jmeterCleanReport`
+`gradle jmeterCleanReport` cleans up the jmeter-test folder.
 
 ##List Testplans
 `gradle jmeterListTestPlan`
@@ -45,7 +45,7 @@ defect #37
 #Advanced Configuration
 ##jmeter Plugins
 
-Here is an example including all jmeter plugin dependencies:
+To use extra jmeter-plugins, they need to be included in the dependencies section, as well as explicitly called out in the `jmeterPluginJars` property. Here is an example using jmeter plugins:
 
     apply plugin: 'jmeter'
     buildscript {
@@ -67,7 +67,12 @@ Here is an example including all jmeter plugin dependencies:
     }
     jmeterEditor.configure {
         maxHeapSize = "1200M"
-        jmeterPluginJars = ["groovy-all","jmeter-plugins-standard","jmeter-plugins-common","jmeter-plugins-extras","jmeter-plugins-extras-libs", "jmeter-plugins-webdriver"]
+        jmeterPluginJars = ["groovy-all",
+                            "jmeter-plugins-standard",
+                            "jmeter-plugins-common",
+                            "jmeter-plugins-extras",
+                            "jmeter-plugins-extras-libs", 
+                            "jmeter-plugins-webdriver"]
     }
 
 
