@@ -6,11 +6,11 @@ The newest release version is 1.3.4, you should use the newest version possible.
 #Basic Configuration
 
 #Advanced Configuration
-#modifying properties
-#jmeter plugins
-#additional java libraries
-#changing jvm parameters
-#proxy configuration
+##modifying properties
+##jmeter plugins
+##additional java libraries
+##changing jvm parameters
+##proxy configuration
 
 #Known Issues
 version 1.3.3 transitive dependency issues in 2.12 and 2.13
