@@ -26,7 +26,7 @@ Note: versions earlier than 1.3.2 aren't available on maven central, and they us
 
 ##Creating a test
 You can create a jmx file using jmeter elsewhere and simply drop the jmx file into `$project.dir/src/test/jmeter`
-The plugin expects jmeter test files to be in this location by default. You can override the location by setting either the `srcDir` or the `jmeterTestFiles`  properties. See Advanced Configuration for more details.
+The plugin expects jmeter test files to be in this location by default. You can override the location by setting either the `srcDir` or the `jmeterTestFiles`  properties. See [Advanced Configuration](https://github.com/kulya/jmeter-gradle-plugin/wiki/Usage-Guide#advanced-configuration) for more details.
 
 ##Running your test
 
