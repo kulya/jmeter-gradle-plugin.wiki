@@ -22,7 +22,7 @@ Here is a minimal example:
         }
     }
 
-Run `gradle tasks' to see the tasks added by the jmeter plugin under the Performance group
+Run `gradle tasks` to see the tasks added by the jmeter plugin under the Performance group
 
 Note: versions earlier than 1.3.2 aren't available on maven central, and they use a different groupID. [See also](https://github.com/kulya/jmeter-gradle-plugin/wiki/Usage-Guide#using-version-131-or-older). 
 
@@ -35,29 +35,15 @@ Alternatively, run 'gradle jmeterEditor' this will launch the jmeter GUI. Config
 ##Running your test
 The task to execute a jmeter test is `gradle jmeterRun'
 
+##Clean Reports
+`gradle jmeterCleanReport`
+
+##List Testplans
+`gradle jmeterListTestPlan`
+defect #37
+
 #Advanced Configuration
-##modifying properties
-Standard Jmeter properties can be passed to this plugin with these Gradle properties:
-
-* srcDir - Directory with JMeter test files if you want include them all without strict order [ '$project.dir/src/test/jmeter' by default ]
-* includes - JMeter files that you want to include at build
-* excludes - JMeter files that you want to exclude from build
-* jmeterTestFiles - List of JMeter test files (overrides srcDir)
-* reportDir - Directory where you want to store your reports [ '$project.buildDir/jmeter-report' by default ]
-* enableReports - Enable/Disable report generation [ true by default ]
-* jmeterIgnoreFailure - Ignore JMeter failures [ false by default ]
-* jmeterIgnoreError - Ignore JMeter errors [ false by default ]
-* reportPostfix - Postfix that you want to use at report file [ "-report.html" by default ]
-* reportXslt - Report XSLT location, if you want to use custom transformation
-* jmeterPropertyFile - alternate properties file to be used with the -p jmeter option [ 'srcDir/jmeter.properties' by default ]
-* jmeterUserProperties - List of JMeter user properties
-* maxHeapSize - Max heap size for jmeter process by default set to 512M. Support any walue that -Xmx property support.
-* jmeterPluginJars - specify plugin Jar files by module name; for example: ["groovy-all","jmeter-plugins.*"]. also requires adding matching dependency in the project dependencies.
-* jmeterEditFile - JMeter file that you want to edit. This is used for jmeterEditor Task
-* jmeterUserPropertiesFiles - List of user properties files
-
-##jmeter plugins
-
+##jmeter Plugins
 
 Here is an example including all jmeter plugin dependencies:
 
@@ -88,6 +74,26 @@ Here is an example including all jmeter plugin dependencies:
 ##additional java libraries
 ##changing jvm parameters
 ##proxy configuration
+
+##All Customizable Properties
+Standard Jmeter properties can be passed to this plugin with these Gradle properties:
+
+* srcDir - Directory with JMeter test files if you want include them all without strict order [ '$project.dir/src/test/jmeter' by default ]
+* includes - JMeter files that you want to include at build
+* excludes - JMeter files that you want to exclude from build
+* jmeterTestFiles - List of JMeter test files (overrides srcDir)
+* reportDir - Directory where you want to store your reports [ '$project.buildDir/jmeter-report' by default ]
+* enableReports - Enable/Disable report generation [ true by default ]
+* jmeterIgnoreFailure - Ignore JMeter failures [ false by default ]
+* jmeterIgnoreError - Ignore JMeter errors [ false by default ]
+* reportPostfix - Postfix that you want to use at report file [ "-report.html" by default ]
+* reportXslt - Report XSLT location, if you want to use custom transformation
+* jmeterPropertyFile - alternate properties file to be used with the -p jmeter option [ 'srcDir/jmeter.properties' by default ]
+* jmeterUserProperties - List of JMeter user properties
+* maxHeapSize - Max heap size for jmeter process by default set to 512M. Support any walue that -Xmx property support.
+* jmeterPluginJars - specify plugin Jar files by module name; for example: ["groovy-all","jmeter-plugins.*"]. also requires adding matching dependency in the project dependencies.
+* jmeterEditFile - JMeter file that you want to edit. This is used for jmeterEditor Task
+* jmeterUserPropertiesFiles - List of user properties files
 
 #Using version 1.3.1 or older
 
