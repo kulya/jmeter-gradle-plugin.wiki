@@ -128,4 +128,4 @@ The maven repo to use and the groupID are different for older versions. These ve
 
 **version 1.3.2** See [Issue #40](https://github.com/kulya/jmeter-gradle-plugin/issues/40) You will not see diagnostic error messages if jmeter launch fails.
 
-**version 1.3.1** and earlier do not work with gradle 2.0 and above. You will see an error `Could not find method add() for arguments...". If you're using gradle above 2.0, please use a newer version of this plugin.
+**version 1.3.1** and earlier do not work with gradle 2.0 and above. You will see an error `Could not find method add() for arguments...`. If you're using gradle above 2.0, please use a newer version of this plugin.
