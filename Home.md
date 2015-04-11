@@ -122,6 +122,7 @@ The maven repo to use and the groupID are different for older versions. These ve
 	}
 
 #Known Issues
+version 1.3.4 for HTML reports to work, you may have to add the additional property `jmeter.save.saveservice.output_format=xml`    
 version 1.3.3 transitive dependency issues in 2.12 and 2.13  
 version 1.3.2 startup issues  
 version 1.3.1 missing add()  
