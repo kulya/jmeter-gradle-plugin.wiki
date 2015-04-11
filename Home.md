@@ -122,7 +122,10 @@ The maven repo to use and the groupID are different for older versions. These ve
 	}
 
 #Known Issues
-version 1.3.4 for HTML reports to work, you may have to add the additional property `jmeter.save.saveservice.output_format=xml`    
-version 1.3.3 transitive dependency issues in 2.12 and 2.13  
-version 1.3.2 startup issues  
-version 1.3.1 missing add()  
+version 1.3.4 See [Issue #45](https://github.com/kulya/jmeter-gradle-plugin/issues/45)for HTML reports to work, you may have to add the additional property `jmeter.save.saveservice.output_format=xml`    
+
+version 1.3.3 See [Issue #41] If you use jmeter version 2.12 or 2.13, you will see error messages about missing dependencies. The workaround is to add exclusions to your dependencies.
+
+version 1.3.2 See [Issue #40](https://github.com/kulya/jmeter-gradle-plugin/issues/40) You will not see diagnostic error messages if jmeter launch fails.
+
+version 1.3.1 and earlier do not work with gradle 2.0 and above. You will see an error `Could not find method add() for arguments...". If you're using gradle above 2.0, please use a newer version of this plugin.
