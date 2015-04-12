@@ -30,10 +30,12 @@ Note: versions earlier than 1.3.2 aren't available on maven central, and they us
 You can create a jmx file using jmeter elsewhere and simply drop the jmx file into `$project.dir/src/test/jmeter`.
 The plugin expects jmeter test files to be in this location by default. You can override the location by setting either the `srcDir` or the `jmeterTestFiles`  properties. See [Advanced Configuration](https://github.com/kulya/jmeter-gradle-plugin/wiki/Usage-Guide#advanced-configuration) for more details.
 
-Alternatively, run 'gradle jmeterEditor' this will launch the jmeter GUI. Configure the test using the GUI and save the jmx file in the desired location. The GUI can also be used to edit existing test files
+Alternatively, run `gradle jmeterEditor`. this will launch the jmeter GUI. Configure the test using the GUI and save the jmx file in the desired location. The GUI can also be used to edit existing test files
 
 ##Running your test
 The task to execute jmeter tests is `gradle jmeterRun`. `jmeter.log` is created in `$project.dir/build/jmeter`. You should look in this log for errors if the jmeter test fails. After a successful run, the results are stored in `$project.dir/build/jmeter-test` as a timestamped file. If reports are enabled, a HTML report for each run is created in the same folder as well.
+
+Note: The `jmeterEditor` GUI can be used to run a test, GUI listeners can be very expensive though, and cause jmeter crash. Any sizeable jmeter tests should be run in non-GUI mode
 
 ##Clean Reports
 `gradle jmeterCleanReport` cleans up the jmeter-test folder.
