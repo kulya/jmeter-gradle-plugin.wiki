@@ -126,6 +126,8 @@ The maven repo to use and the groupID are different for older versions. These ve
 #Known Issues
 **version 1.3.4** See [Issue #45](https://github.com/kulya/jmeter-gradle-plugin/issues/45) for HTML reports to work, you may have to add the additional property `jmeter.save.saveservice.output_format=xml`    
 
+See [Issue #38](https://github.com/kulya/jmeter-gradle-plugin/issues/38) User is expected to define a jmeter.properties file in either `/src/test/jmeter` or using `jmeterPropertyFile`. Even a blank properties file is fine. If this is not provided the plugin will throw an error `Could not read JMeter properties file`
+
 **version 1.3.3** See [Issue #41](https://github.com/kulya/jmeter-gradle-plugin/issues/41) If you use jmeter version 2.12 or 2.13, you will see error messages about missing dependencies. The workaround is to add exclusions to your dependencies.
 
 **version 1.3.2** See [Issue #40](https://github.com/kulya/jmeter-gradle-plugin/issues/40) You will not see diagnostic error messages if jmeter launch fails.
