@@ -77,7 +77,19 @@ To use extra jmeter-plugins, they need to be included in the dependencies sectio
                             "jmeter-plugins-extras-libs", 
                             "jmeter-plugins-webdriver"]
     }
-
+    jmeterRun.configure {
+        doFirst {
+            if ( project.hasProperty('env') ) {
+                def envName = project.property('env')
+                println "Configuring for environment:" + envName
+                jmeterUserPropertiesFiles = [file("props/" + envName + ".properties"),file("src/test/jmeter/user.properties")]
+            }
+        }
+        jmeterTestFiles = [file("src/test/jmeter/API-Integration-Tests.jmx")]
+        enableReports = true
+        jmeterIgnoreFailure = false
+        jmeterIgnoreError = false
+    }
 
 ##Adding additional java libraries
 ##JVM Options
