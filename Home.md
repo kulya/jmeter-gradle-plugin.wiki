@@ -102,7 +102,7 @@ Standard Jmeter properties can be passed to this plugin with these Gradle proper
 | reportPostfix             | Postfix that you want to use at report file [ `-report.html` by default ]                                                                                      |
 | reportXslt                | Report XSLT location, if you want to use custom transformation                                                                                                 |
 | jmeterPropertyFile        | alternate properties file to be used with the -p jmeter option [ `$projectDir/build/jmeter/jmeter.properties` by default]                                                        |
-| jmeterUserProperties      | List of JMeter user properties                                                                                                                                 |
+| jmeterUserProperties      | List of JMeter user properties   Format??                                                                                                                              |
 | maxHeapSize               | Max heap size for jmeter process by default set to 512M. Support any walue that -Xmx property support                                                          |
 | jmeterPluginJars          | specify plugin Jar files by module name; for example: ["groovy-all","jmeter-plugins.*"]. also requires adding matching dependency in the project dependencies. |
 | jmeterEditFile            | JMeter file that you want to edit. This is used for jmeterEditor Task                                                                                          |
