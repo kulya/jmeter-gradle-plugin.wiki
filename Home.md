@@ -78,12 +78,15 @@ To use extra jmeter-plugins, they need to be included in the dependencies sectio
                             "jmeter-plugins-webdriver"]
     }
     jmeterRun.configure {
+        jmeterUserProperties = []
         doFirst {
             if ( project.hasProperty('env') ) {
                 def envName = project.property('env')
                 println "Configuring for environment:" + envName
-                jmeterUserPropertiesFiles = [file("props/" + envName + ".properties"),file("src/test/jmeter/user.properties")]
-                jmeterUserProperties << "userThreads=" + project.property('userThreads')
+                jmeterUserPropertiesFiles = [file("props/" + envName + ".properties"),file("src/test/jmeter/user.properties")]               
+            }
+            if ( project.hasProperty('threads') {
+                jmeterUserProperties << "threads=" + project.property('threads')
             }
         }
         jmeterTestFiles = [file("src/test/jmeter/API-Integration-Tests.jmx")]
